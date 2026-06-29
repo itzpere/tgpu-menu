@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# Give the system components and USB mount points a moment to fully initialize
+sleep 9
+
+# Set system clock to match the hardware BIOS clock
+hwclock -s
+
+# Clear the screen to keep the test bench neat
+clear
+
+# Navigate to the script location and run it directly on the primary terminal screen
+if [ -d "/home" ]; then
+    cd /home
+    # Running it explicitly targeting tty1 ensures keyboard input and colors work on boot
+    bash /home/launcher.sh < /dev/tty1 > /dev/tty1 2>&1
+fi
+
+sleep 1
+
+echo "
+--------------------------------------------------
+  GPU Test Bench Init Sequence Complete
+--------------------------------------------------"
